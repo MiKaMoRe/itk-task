@@ -26,11 +26,18 @@ type Config struct {
 	Port     string
 }
 
-func main() {
-	if err := godotenv.Load("config.env.test"); err != nil {
-		log.Println("Warning: Error loading config.env file")
-	}
+var (
+	TestEnvPath = "config.env.test"
+	DevEnvPath  = "config.env"
+)
 
+func envLoad(path string) {
+	if err := godotenv.Load(path); err != nil {
+		log.Fatalf("Warning: Error loading %s file: %s", path, err.Error())
+	}
+}
+
+func main() {
 	if len(os.Args) < 2 {
 		printHelp()
 		os.Exit(1)
@@ -39,14 +46,17 @@ func main() {
 	command := os.Args[1]
 	switch command {
 	case "migration":
+		envLoad(DevEnvPath)
 		if err := handleMigration(); err != nil {
 			log.Fatalf("Migration error: %v", err)
 		}
 	case "seeds":
+		envLoad(DevEnvPath)
 		if err := handleSeeds(); err != nil {
 			log.Fatalf("Seeds error: %v", err)
 		}
 	case "test":
+		envLoad(TestEnvPath)
 		if err := handleTest(); err != nil {
 			log.Fatalf("Test error: %v", err)
 		}
