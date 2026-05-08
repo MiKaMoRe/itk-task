@@ -1,3 +1,11 @@
+# Wallet API
+REST API service for managing digital wallets - deposits, withdrawals, and transfers between wallets.
+Stack: Go, Gin, PostgreSQL (via GORM + pgx), Docker + docker-compose, nginx, certify for tests
+
+### Endpoints
+`GET /api/v1/wallets/:uuid` - get wallet balance
+`POST /api/v1/wallet` - deposit/withdraw
+`POST /api/v1/wallet/transfer` - transfer between wallets
 
 ### Setup
 - Create `config.env`. Use `config.env.example` as reference
